@@ -1,0 +1,10 @@
+/data/
+/source/
+/docs/
+/legacy/
+/site/vocab-data.js
+/site/firebase-config.js
+/.firebaserc
+/CODEX_HANDOFF.md
+/START_HERE_PROMPT.md
+__pycache__/

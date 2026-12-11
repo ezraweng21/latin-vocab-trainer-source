@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#f3f1eb" />
+<title>Latin Vocab Trainer</title>
+<meta name="description" content="Practice full AP Latin vocabulary forms with guided fill-in learning, typed active recall, exact quiz ranges, and weak-word tracking." />
+<meta property="og:title" content="Latin Vocab Trainer" />
+<meta property="og:description" content="Full forms. Guided practice. Quiz-ready." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ezraweng21.github.io/latin-vocab-trainer/" />
+<meta property="og:image" content="https://ezraweng21.github.io/latin-vocab-trainer/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Latin Vocab Trainer" />
+<meta name="twitter:description" content="Full forms. Guided practice. Quiz-ready." />
+<meta name="twitter:image" content="https://ezraweng21.github.io/latin-vocab-trainer/og.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#practice">Skip to Practice</a>
+<div class="wrap">
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">L</div>
+      <div>
+        <div class="eyebrow">AP Latin · Active Recall</div>
+        <h1>Latin Vocab Trainer</h1>
+        <p class="sub">Learn the exact forms your teacher expects—without trying to memorize everything at once.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="dataset-pill" id="datasetPill">Full list · 0 entries</div>
+      <div class="account-panel" id="accountPanel">
+        <button class="account-button" id="accountButton" type="button" aria-describedby="accountStatus">
+          <span class="account-avatar" id="accountAvatar" aria-hidden="true">G</span>
+          <span class="account-copy"><b id="accountButtonLabel">Sign in with Google</b><small id="accountButtonHint">Sync progress across devices</small></span>
+        </button>
+        <div class="account-status" id="accountStatus" role="status" aria-live="polite">Progress is saved on this device.</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <aside class="panel controls" aria-label="Practice setup">
+      <section class="setup-section" aria-labelledby="rangeHeading">
+        <div class="setup-heading">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div>
+            <h2 id="rangeHeading">Choose Your Words</h2>
+            <p>Start small. 5–10 entries works best.</p>
+          </div>
+        </div>
+
+        <label class="small" for="sectionSel">Alphabetical Section</label>
+        <select id="sectionSel" name="section"></select>
+
+        <div class="quick quick-ranges" aria-label="Quick ranges">
+          <button class="chip" data-range="10">First 10</button>
+          <button class="chip" data-range="20">First 20</button>
+          <button class="chip" data-range="25">First 25</button>
+          <button class="chip" data-range="section">Whole Section</button>
+          <button class="chip" data-range="all">All 1,000</button>
+        </div>
+
+        <div class="exact-range">
+          <div>
+            <label class="small" for="startSel">Start</label>
+            <select id="startSel" name="start"></select>
+          </div>
+          <span class="range-arrow" aria-hidden="true">→</span>
+          <div>
+            <label class="small" for="endSel">End</label>
+            <select id="endSel" name="end"></select>
+          </div>
+        </div>
+        <div class="estimate" id="estimate" aria-live="polite"></div>
+
+        <details class="drawer">
+          <summary>More Range Options</summary>
+          <div class="drawer-content">
+            <div class="small" id="chunkSizeLabel">Chunk Size</div>
+            <div class="quick" id="chunkBtns" role="group" aria-labelledby="chunkSizeLabel">
+              <button class="chip" data-chunk="5" aria-pressed="false">5</button>
+              <button class="chip active" data-chunk="10" aria-pressed="true">10</button>
+              <button class="chip" data-chunk="15" aria-pressed="false">15</button>
+              <button class="chip" data-chunk="999" aria-pressed="false">All</button>
+            </div>
+            <div class="chunk-row">
+              <div>
+                <label class="small" for="chunkSel">Chunk</label>
+                <select id="chunkSel" name="chunk"></select>
+              </div>
+              <button id="applyChunk" class="secondary">Use This Chunk</button>
+            </div>
+            <div class="small subset-label" id="subsetLabel">Study Subset</div>
+            <div class="quick" role="group" aria-labelledby="subsetLabel">
+              <button class="chip subset active" data-subset="range" aria-pressed="true">Selected</button>
+              <button class="chip subset" data-subset="missed" aria-pressed="false">Missed</button>
+              <button class="chip subset" data-subset="unmastered" aria-pressed="false">Not Mastered</button>
+              <button class="chip subset" data-subset="starred" aria-pressed="false">Starred</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="setup-section mode-section" aria-labelledby="modeHeading">
+        <div class="setup-heading compact">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div>
+            <h2 id="modeHeading">Choose How to Learn</h2>
+            <p>Two Rounds is the easiest place to start.</p>
+          </div>
+        </div>
+        <div class="mode-grid" role="group" aria-label="Learning mode">
+          <button class="mode-btn active" data-mode="guided" aria-pressed="true">
+            <span class="mode-icon" aria-hidden="true">✎</span>
+            <span><b>Two Rounds <em>Best First</em></b><small>Forms, then meanings</small></span>
+          </button>
+          <button class="mode-btn" data-mode="learn" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">◫</span>
+            <span><b>Study</b><small>See every answer</small></span>
+          </button>
+          <button class="mode-btn" data-mode="train" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">⌨</span>
+            <span><b>Train</b><small>Type from memory</small></span>
+          </button>
+          <button class="mode-btn" data-mode="assess" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">✓</span>
+            <span><b>Assessment</b><small>No hints · final score</small></span>
+          </button>
+          <button class="mode-btn" data-mode="definitions" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">≡</span>
+            <span><b>Definition Presets</b><small>Pick &amp; save meanings for this range</small></span>
+          </button>
+          <button class="mode-btn summary-mode" data-mode="summary" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">☷</span>
+            <span><b>Summary</b><small>See the complete selected scope in packet order</small></span>
+          </button>
+        </div>
+      </section>
+
+      <details class="drawer settings-drawer">
+        <summary>Practice Settings</summary>
+        <div class="drawer-content">
+          <label class="toggle" for="shuffleToggle">
+            <span><b>Shuffle Entries</b><small>Recommended for training</small></span>
+            <input id="shuffleToggle" name="shuffle" type="checkbox" checked />
+          </label>
+        </div>
+      </details>
+
+      <button class="primary start-action" id="startBtn">
+        <span id="startLabel">Start Two Rounds</span>
+        <small id="startCount">25 entries</small>
+      </button>
+
+      <section class="progress-summary" aria-labelledby="progressHeading">
+        <div class="summary-heading">
+          <h2 id="progressHeading">Your Progress</h2>
+          <span>Selected range</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="sMastered">0</b><span>Mastered</span></div>
+          <div class="stat"><b id="sLearning">0</b><span>Learning</span></div>
+          <div class="stat"><b id="sMissed">0</b><span>Review</span></div>
+        </div>
+      </section>
+
+      <details class="drawer progress-drawer">
+        <summary>Words & Progress Tools</summary>
+        <div class="drawer-content">
+          <div class="master-list" id="wordList"></div>
+          <p class="footer-note" id="storageNote">Progress and preferred meanings save in this browser. Sign in with Google to sync them across devices.</p>
+          <div class="quick utility-actions">
+            <button class="secondary" id="exportBtn">Export</button>
+            <button class="secondary" id="importBtn">Import</button>
+            <button class="secondary danger" id="resetBtn">Reset</button>
+          </div>
+        </div>
+      </details>
+      <input id="importInput" name="progress-backup" type="file" accept=".json,application/json" hidden />
+      <div class="progress-status" id="progressStatus" role="status" aria-live="polite"></div>
+    </aside>
+
+    <main class="panel main" id="practice" tabindex="-1">
+      <div class="dataset-note"><span aria-hidden="true">✓</span><b>Complete 1,000-entry list</b><small>All printed shorthand is expanded</small></div>
+      <div id="emptyState">
+        <section class="card welcome-card" aria-labelledby="welcomeHeading">
+          <div class="welcome-kicker">Recommended Starting Point</div>
+          <h2 id="welcomeHeading">Learn the Forms.<br />Then Learn the Meaning.</h2>
+          <p>Round one gives you the first Latin form, meaning, and part of speech while you type the remaining forms. Round two shows the complete Latin entry while you type only the meaning.</p>
+          <div class="learning-path" aria-label="Two-round learning progression">
+            <div class="path-step active"><span>1</span><b>Complete the Forms</b><small>Type parts 2, 3, and 4 when present</small></div>
+            <div class="path-line" aria-hidden="true"></div>
+            <div class="path-step"><span>2</span><b>Recall the Meaning</b><small>The full Latin entry stays visible</small></div>
+          </div>
+          <div class="welcome-actions">
+            <button class="primary welcome-start" onclick="document.getElementById('startBtn').click()">Start Two Rounds</button>
+            <p><b>Tip:</b> begin with 5–10 words so both rounds stay quick.</p>
+          </div>
+        </section>
+      </div>
+      <div id="session" class="hidden">
+        <div class="topbar">
+          <div class="progress" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar"></div></div>
+          <div class="counter" id="counter" aria-live="polite"></div>
+        </div>
+        <div id="cardHost"></div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="vocab-data.js"></script>
+<script src="progress-store.js"></script>
+<script src="cloud-progress.js"></script>
+<script src="answer-check.js"></script>
+<script src="guided-practice.js"></script>
+<script src="app.js"></script>
+<script type="module" src="firebase-sync.js"></script>
+</body>
+</html>

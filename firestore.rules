@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      function ownsDocument() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function validTrainerProgress() {
+        return request.resource.data.keys().hasOnly([
+          'schemaVersion',
+          'datasetVersion',
+          'progress',
+          'primaryDefs',
+          'starred',
+          'updatedAt'
+        ])
+        && request.resource.data.schemaVersion is int
+        && request.resource.data.datasetVersion is string
+        && request.resource.data.progress is map
+        && request.resource.data.primaryDefs is map
+        && request.resource.data.starred is map
+        && request.resource.data.updatedAt is timestamp;
+      }
+
+      allow read: if ownsDocument();
+      allow create, update: if ownsDocument() && validTrainerProgress();
+    }
+  }
+}
