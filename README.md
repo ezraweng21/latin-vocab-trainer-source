@@ -2,7 +2,7 @@
 
 **[Open the live trainer](https://ezraweng21.github.io/latin-vocab-trainer/)** · 1,000 entries and custom quiz ranges
 
-Studying a long list of Latin words on paper felt slow. I built this trainer so I could type forms and meanings from memory, get feedback as I went, and review the exact range for my next quiz.
+Studying long Latin vocab lists on paper felt slow and tedious, so I built a trainer that lets me pick the exact range I need and type the forms and meanings from memory. It helps me get through more words in a session while actually practicing recall.
 
 - Practice forms and meanings in separate rounds, or use study and assessment modes.
 - Accept alternate meanings and save a preferred definition for each word.

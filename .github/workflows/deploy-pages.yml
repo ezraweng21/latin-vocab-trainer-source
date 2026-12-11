@@ -1,0 +1,61 @@
+name: Deploy trainer to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: latin-trainer-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out trainer code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Restore hosted trainer runtime
+        env:
+          VOCAB_XZ_BASE64_FIRST: ${{ secrets.LATIN_VOCAB_XZ_BASE64_FIRST }}
+          VOCAB_XZ_BASE64_SECOND: ${{ secrets.LATIN_VOCAB_XZ_BASE64_SECOND }}
+          FIREBASE_BASE64: ${{ secrets.LATIN_FIREBASE_BASE64 }}
+        run: |
+          set -euo pipefail
+          : "${VOCAB_XZ_BASE64_FIRST:?Missing first vocabulary segment}"
+          : "${VOCAB_XZ_BASE64_SECOND:?Missing second vocabulary segment}"
+          : "${FIREBASE_BASE64:?Missing hosted Firebase configuration}"
+          printf '%s%s' "$VOCAB_XZ_BASE64_FIRST" "$VOCAB_XZ_BASE64_SECOND" \
+            | base64 --decode | xz --decompress > site/vocab-data.js
+          printf '%s' "$FIREBASE_BASE64" | base64 --decode > site/firebase-config.js
+          node --check site/vocab-data.js
+          node --input-type=module --check < site/firebase-config.js
+      - name: Test trainer modules
+        run: |
+          for test in tools/test_*.js; do
+            node "$test" || exit
+          done
+      - name: Configure Pages
+        if: github.event.repository.name == 'latin-vocab-trainer'
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        if: github.event.repository.name == 'latin-vocab-trainer'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy
+        if: github.event.repository.name == 'latin-vocab-trainer'
+        id: deployment
+        uses: actions/deploy-pages@v4
